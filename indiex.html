@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>LW9 | Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --accent:#7CFF9B;
+ --card:linear-gradient(180deg,#132b22 0%,#0f1915 100%);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tajawal, Arial;
+ color:#e6ffe9;
+}
+
+/* VIDEO BACKGROUND */
+.bg-video{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-2;
+ filter:brightness(.25);
+}
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.55);
+ z-index:-1;
+}
+
+/* HEADER */
+header{
+ background:rgba(0,0,0,.7);
+ padding:30px;
+ text-align:center;
+ border-bottom:1px solid rgba(124,255,155,.15);
+ backdrop-filter:blur(6px);
+}
+header h1{
+ margin:0;
+ color:var(--accent);
+ letter-spacing:4px;
+ font-size:32px;
+}
+header p{color:#9adfb8}
+
+/* FILTERS */
+.filters{text-align:center;margin:30px 0}
+.filters button{
+ background:#0d1a14;
+ color:#b8ffe0;
+ border:1px solid rgba(124,255,155,.15);
+ padding:12px 22px;
+ margin:6px;
+ border-radius:10px;
+ cursor:pointer;
+ transition:.3s;
+}
+.filters button:hover{
+ background:var(--accent);
+ color:#003b24;
+}
+
+/* PRODUCTS */
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:30px;
+ padding:30px;
+}
+.product{
+ background:var(--card);
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 0 30px rgba(0,255,140,.1);
+ transition:.3s;
+}
+.product:hover{
+ transform:translateY(-8px);
+ box-shadow:0 0 45px rgba(0,255,140,.3);
+}
+
+/* IMAGE */
+.product-img{
+ position:relative;
+ height:190px;
+ overflow:hidden;
+}
+.product-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ cursor:pointer;
+}
+
+/* LOGO */
+.product-logo{
+ position:absolute;
+ top:10px;
+ left:10px;
+ background:rgba(0,0,0,.6);
+ padding:6px 12px;
+ border-radius:12px;
+}
+.product-logo img{height:26px}
+
+/* BADGE */
+.badge{
+ position:absolute;
+ top:10px;
+ right:10px;
+ background:#ff4757;
+ padding:6px 10px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:bold;
+}
+.badge.exclusive{
+ background:#1aff9c;
+ color:#003b24;
+}
+
+/* INFO */
+.product .info{padding:20px}
+.product h3{margin:0;color:var(--accent)}
+.product p{font-size:13px;color:#c9ffe7}
+.price{font-size:22px;color:#2ecc71;margin:10px 0}
+.product button{
+ width:100%;
+ padding:12px;
+ background:linear-gradient(135deg,#1aff9c,#0fbf7a);
+ border:none;
+ border-radius:10px;
+ font-weight:bold;
+ color:#003b24;
+ cursor:pointer;
+}
+
+/* CART */
+.cart{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ width:300px;
+ background:rgba(15,30,24,.95);
+ border-radius:18px;
+ padding:15px;
+ backdrop-filter:blur(8px);
+}
+.cart h4{margin:0;color:var(--accent)}
+.cart ul{list-style:none;padding:0;font-size:13px}
+.cart li{display:flex;justify-content:space-between}
+.cart .total{color:#2ecc71;margin:10px 0}
+.cart button{
+ width:100%;
+ padding:10px;
+ background:#5865F2;
+ border:none;
+ border-radius:10px;
+ color:#fff;
+ font-weight:bold;
+}
+
+/* DISCORD FLOAT */
+.discord{
+ position:fixed;
+ left:20px;
+ bottom:20px;
+ background:#5865F2;
+ color:#fff;
+ padding:16px 24px;
+ border-radius:50px;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+/* FOOTER LINKS */
+.footer-links{
+ background:#0b0b0b;
+ border-top:1px solid rgba(124,255,155,.15);
+ padding:40px 20px;
+}
+.footer-container{
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:30px;
+}
+.footer-box h3{
+ color:var(--accent);
+ margin-bottom:12px;
+}
+.footer-box a{
+ color:#bbb;
+ text-decoration:none;
+ display:block;
+ margin:8px 0;
+}
+.footer-box a:hover{color:var(--accent)}
+.footer-bottom{
+ text-align:center;
+ margin-top:25px;
+ color:#666;
+ font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg-video" autoplay muted loop>
+ <source src="video/bg.mp4" type="video/mp4">
+</video>
+
+<header>
+ <h1>LW9</h1>
+ <p>Official RP Store</p>
+</header>
+
+<div class="filters">
+ <button onclick="filter('all')">الكل</button>
+ <button onclick="filter('security')">أمنية</button>
+ <button onclick="filter('civil')">مدنية</button>
+ <button onclick="filter('crime')">إجرامية</button>
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+ <h4>🛒 مراجعة الطلب</h4>
+ <ul id="cartItems"></ul>
+ <div class="total">الإجمالي: <span id="total">0</span> ريال</div>
+ <button onclick="sendOrder()">📨 إرسال الطلب للديسكورد</button>
+</div>
+
+<a class="discord" href="https://discord.gg/hFfhTsEe" target="_blank">Discord</a>
+
+<!-- FOOTER -->
+<footer class="footer-links">
+ <div class="footer-container">
+
+  <div class="footer-box">
+   <h3>🌐 اسم السيرفر</h3>
+   <p>LW9</p>
+  </div>
+
+  <div class="footer-box">
+   <h3>🔗 روابط تهمك</h3>
+   <a href="https://discord.gg/hFfhTsEe" target="_blank">سيرفر الديسكورد</a>
+   <a href="#">سياسة الخصوصية</a>
+   <a href="#">الشروط والأحكام</a>
+  </div>
+
+  <div class="footer-box">
+   <h3>📞 التواصل</h3>
+   <a href="tel:053392260">053392260</a>
+  </div>
+
+ </div>
+
+ <div class="footer-bottom">
+  © 2025 LW9 – جميع الحقوق محفوظة
+ </div>
+</footer>
+
+<script>
+const products=[
+ {name:"حزمة المكافحة",price:40,cat:"security",img:"https://images.unsplash.com/photo-1605283171648-4fda8f1a5b23"},
+ {name:"حزمة التهريب",price:35,cat:"crime",img:"https://images.unsplash.com/photo-1595599512948-b9831e5d1f27"},
+ {name:"حزمة مواطنين",price:20,cat:"civil",img:"https://images.unsplash.com/photo-1520975867597-0f5f61f5c21d"},
+ {name:"حزمة التوالف",price:25,cat:"security",img:"https://images.unsplash.com/photo-1549924231-f129b911e442"}
+];
+
+let cart=[], total=0;
+const productsDiv=document.getElementById("products");
+const cartItems=document.getElementById("cartItems");
+
+function render(list){
+ productsDiv.innerHTML="";
+ list.forEach(p=>{
+  productsDiv.innerHTML+=`
+  <div class="product">
+   <div class="product-img">
+    <img src="${p.img}">
+    <div class="badge ${p.cat==='security'?'exclusive':''}">
+     ${p.cat==='security'?'حصري':'جديد'}
+    </div>
+   </div>
+   <div class="info">
+    <h3>${p.name}</h3>
+    <p>حزمة RP احترافية</p>
+    <div class="price">${p.price} ريال</div>
+    <button onclick="add('${p.name}',${p.price})">إضافة للسلة</button>
+   </div>
+  </div>`;
+ });
+}
+
+function add(n,p){
+ cart.push({n,p});
+ total+=p;
+ cartItems.innerHTML+=`<li>${n}<span>${p}</span></li>`;
+ document.getElementById("total").innerText=total;
+}
+
+function filter(c){
+ render(c==="all"?products:products.filter(p=>p.cat===c));
+}
+
+function sendOrder(){
+ if(!cart.length) return alert("السلة فارغة");
+ window.open("https://discord.gg/hFfhTsEe","_blank");
+}
+
+render(products);
+</script>
+
+</body>
+</html>
